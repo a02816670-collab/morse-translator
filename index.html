@@ -3,320 +3,694 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مترجم شفرة مورس | عربي - إنجليزي</title>
+  <title>AXORIX — Minecraft Hub</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #334155;
+      --bg: #07070c;
+      --surface: #0e0e18;
+      --surface-2: #151524;
+      --border: #25243b;
+      --text: #f5f4ff;
+      --muted: #9e9bb8;
+      --accent: #8b5cf6;
+      --accent-2: #6d28d9;
+      --glow: rgba(139, 92, 246, 0.28);
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    body {
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      background: var(--bg);
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #17102b 0%, var(--bg) 55%);
       color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       min-height: 100vh;
-      padding: 20px;
+      line-height: 1.5;
     }
-    .container {
-      max-width: 760px;
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 7, 12, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+    }
+
+    .top-bar {
+      max-width: 1180px;
       margin: 0 auto;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 1.6rem;
-      color: var(--accent);
-    }
-    p.sub {
-      margin: 0 0 20px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-    .toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
-    .actions {
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 18px var(--glow);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
       align-items: center;
+      gap: 8px;
+      flex: 1;
+      justify-content: flex-end;
     }
-    button {
+
+    .search-input {
+      background: var(--surface);
       border: 1px solid var(--border);
-      background: #0f172a;
       color: var(--text);
-      padding: 9px 14px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      min-width: 210px;
+      outline: none;
+      font-size: 0.92rem;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--glow);
+    }
+
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 13px;
       border-radius: 10px;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: 0.18s ease;
     }
-    button:hover { border-color: var(--accent); }
-    button.primary {
-      background: var(--accent);
-      color: #06202a;
-      font-weight: 700;
+
+    .btn:hover {
       border-color: var(--accent);
     }
-    button.green {
-      background: var(--accent-2);
-      color: #052e16;
-      font-weight: 700;
-      border-color: var(--accent-2);
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      color: #fff;
     }
-    textarea {
-      width: 100%;
-      min-height: 120px;
-      background: #0b1220;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 1.05rem;
-      resize: vertical;
+
+    main {
+      max-width: 1180px;
+      margin: 22px auto;
+      padding: 0 18px 48px;
     }
-    .morse-box {
-      direction: ltr;
-      text-align: left;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      letter-spacing: 2px;
+
+    .filters-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
     }
-    .signal-bar {
-      margin-top: 10px;
-      height: 12px;
-      border-radius: 999px;
-      background: #0b1220;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-    .signal-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--accent-2);
-      transition: width 0.08s linear;
-    }
-    .hint {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-    .quick-keys {
+
+    .chips {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
+    }
+
+    .chip {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.18s ease;
+    }
+
+    .chip.active {
+      background: rgba(139, 92, 246, 0.18);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .art {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      background: #100f1d;
+    }
+
+    .art-voxel-purple {
+      background:
+        linear-gradient(135deg, rgba(139, 92, 246, 0.45), rgba(17, 14, 34, 0.92)),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0 32px, transparent 32px 64px),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 32px, transparent 32px 64px);
+    }
+
+    .art-voxel-emerald {
+      background:
+        radial-gradient(circle at 30% 30%, rgba(168, 85, 247, 0.45), transparent 55%),
+        linear-gradient(160deg, #1a1230 0%, #090912 100%);
+    }
+
+    .art-voxel-void {
+      background:
+        radial-gradient(circle at 75% 25%, rgba(124, 58, 237, 0.5), transparent 50%),
+        linear-gradient(135deg, #0b0a14 0%, #1d1436 100%);
+    }
+
+    .block-cube {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #a78bfa, #5b21b6);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(14deg);
+    }
+
+    .block-cube.alt {
+      width: 44px;
+      height: 44px;
+      top: 32%;
+      left: 62%;
+      transform: translate(-50%, -50%) rotate(-12deg);
+      background: linear-gradient(145deg, #c4b5fd, #7c3aed);
+      opacity: 0.85;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.16);
+      color: #d8b4fe;
+      font-weight: 600;
+    }
+
+    .title {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .card-actions .btn {
+      flex: 1;
+      text-align: center;
+      padding: 7px 10px;
+      font-size: 0.83rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 3, 8, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>مترجم شفرة مورس (عربي / إنجليزي)</h1>
-    <p class="sub">اكتب نصاً ليترجم إلى مورس، أو اكتب نقاط (.) وشرطات (-) ليترجم إلى نص عربي أو إنجليزي.</p>
-
-    <div class="card">
-      <div class="toolbar">
-        <strong>النص (عربي / إنجليزي / أرقام)</strong>
-        <div class="actions">
-          <button id="decodeLangBtn" class="primary" type="button" onclick="toggleDecodeLang()">فك التشفير: عربي</button>
-          <button type="button" onclick="clearAll()">مسح الكل</button>
-          <button type="button" onclick="copyText('plainText')">نسخ النص</button>
-        </div>
+  <header>
+    <div class="top-bar">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <span>AXORIX</span>
       </div>
-      <textarea id="plainText" placeholder="اكتب هنا مثلاً: مرحبا أو السلام عليكم أو HELLO..." oninput="fromPlain()"></textarea>
+      <div class="controls">
+        <input id="searchInput" class="search-input" type="search" placeholder="ابحث عن مود أو خريطة..." />
+        <button id="favFilterBtn" class="btn" type="button">المفضلة (0)</button>
+        <button id="langBtn" class="btn primary" type="button">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="filters-row">
+      <div id="platformChips" class="chips"></div>
+      <div id="categoryChips" class="chips"></div>
     </div>
 
-    <div class="card">
-      <div class="toolbar">
-        <strong>شفرة مورس (. و -)</strong>
-        <div class="actions">
-          <button class="green" type="button" onclick="playMorse()">تشغيل صوتي</button>
-          <button type="button" onclick="copyText('morseText')">نسخ المورس</button>
-        </div>
+    <div id="grid" class="grid"></div>
+    <div id="emptyState" class="empty" style="display:none;"></div>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="meta">
+        <span id="modalPlatform" class="badge"></span>
+        <span id="modalCategory"></span>
       </div>
-      <textarea id="morseText" class="morse-box" placeholder="... --- ...   -- .-. .... -... ." oninput="fromMorse()"></textarea>
-      <div class="quick-keys" dir="ltr">
-        <button type="button" onclick="insertSymbol('.')">نقطة (.)</button>
-        <button type="button" onclick="insertSymbol('-')">شرطة (-)</button>
-        <button type="button" onclick="insertSymbol(' ')">مسافة حرف ( )</button>
-        <button type="button" onclick="insertSymbol(' / ')">فاصل كلمة ( / )</button>
+      <h2 id="modalTitle" class="title" style="font-size:1.25rem;"></h2>
+      <p id="modalDesc" class="desc"></p>
+      <div class="card-actions">
+        <button id="modalDownloadBtn" class="btn primary" type="button"></button>
+        <button id="modalCloseBtn" class="btn" type="button"></button>
       </div>
-      <div class="signal-bar"><div class="signal-fill" id="signalFill"></div></div>
-      <div class="hint">ملاحظة: افصل بين الحروف بمسافة واحدة، وبين الكلمات بـ ( / ) أو ثلاث مسافات.</div>
     </div>
   </div>
 
   <script>
-    const EN_MAP = {
-      'A': '.-', 'B': '-...', 'C': '-.-.', 'D': '-..', 'E': '.', 'F': '..-.',
-      'G': '--.', 'H': '....', 'I': '..', 'J': '.---', 'K': '-.-', 'L': '.-..',
-      'M': '--', 'N': '-.', 'O': '---', 'P': '.--.', 'Q': '--.-', 'R': '.-.',
-      'S': '...', 'T': '-', 'U': '..-', 'V': '...-', 'W': '.--', 'X': '-..-',
-      'Y': '-.--', 'Z': '--..'
-    };
-
-    const NUM_MAP = {
-      '0': '-----', '1': '.----', '2': '..---', '3': '...--', '4': '....-',
-      '5': '.....', '6': '-....', '7': '--...', '8': '---..', '9': '----.'
-    };
-
-    const AR_MAP = {
-      'ا': '.-', 'أ': '.-', 'إ': '.-', 'آ': '.-',
-      'ب': '-...', 'ت': '-', 'ث': '-.-.', 'ج': '.---', 'ح': '....', 'خ': '---',
-      'د': '-..', 'ذ': '--..', 'ر': '.-.', 'ز': '---.', 'س': '...', 'ش': '----',
-      'ص': '-..-', 'ض': '...-', 'ط': '..-', 'ظ': '-.--', 'ع': '.-.-', 'غ': '--.',
-      'ف': '..-.', 'ق': '--.-', 'ك': '-.-', 'ل': '.-..', 'م': '--', 'ن': '-.',
-      'ه': '..-..', 'و': '.--', 'ي': '..', 'ى': '..', 'ة': '..-..', 'ء': '.'
-    };
-
-    const MORSE_MAP = {
-      ...EN_MAP,
-      ...NUM_MAP,
-      ...AR_MAP
-    };
-
-    function buildReverseMap(primaryLettersMap) {
-      const rev = {};
-      for (const [ch, code] of Object.entries(NUM_MAP)) {
-        if (!rev[code]) rev[code] = ch;
+    const ITEMS = [
+      {
+        id: "shadow-blade",
+        platform: "Java",
+        category: "Weapons",
+        artClass: "art-voxel-purple",
+        ar: {
+          title: "نصل الظل البنفسجي",
+          desc: "أسلحة متطورة بتأثيرات ضوئية داكنة وضربات سريعة لعوالم البقاء.",
+          catLabel: "أسلحة"
+        },
+        en: {
+          title: "Violet Shadow Blade",
+          desc: "Custom dark-energy weapons with swift combos built for survival worlds.",
+          catLabel: "Weapons"
+        },
+        version: "1.21.x"
+      },
+      {
+        id: "void-warden",
+        platform: "Bedrock",
+        category: "Mobs",
+        artClass: "art-voxel-void",
+        ar: {
+          title: "حارس الفراغ",
+          desc: "وحش زعيم جديد بأنماط هجوم متعددة وتحدٍ مرتفع في الكهوف العميقة.",
+          catLabel: "وحوش"
+        },
+        en: {
+          title: "Void Warden",
+          desc: "New boss mob featuring multi-phase attacks and deep-cave encounters.",
+          catLabel: "Mobs"
+        },
+        version: "1.21.40+"
+      },
+      {
+        id: "obsidian-citadel",
+        platform: "Java",
+        category: "Maps",
+        artClass: "art-voxel-emerald",
+        ar: {
+          title: "قلعة الأوبسيديان",
+          desc: "خريطة استكشاف ومغامرات مليئة بالممرات السرية والأبراج العالية.",
+          catLabel: "خرائط"
+        },
+        en: {
+          title: "Obsidian Citadel",
+          desc: "Adventure exploration map packed with hidden vaults and towering spires.",
+          catLabel: "Maps"
+        },
+        version: "1.21.x"
+      },
+      {
+        id: "amethyst-rays",
+        platform: "Bedrock",
+        category: "Shaders",
+        artClass: "art-voxel-purple",
+        ar: {
+          title: "إضاءة الأميثيست",
+          desc: "ظلال ناعمة وانعكاسات بنفسجية هادئة مع أداء ثابت على الأجهزة.",
+          catLabel: "شيدرز"
+        },
+        en: {
+          title: "Amethyst Rays",
+          desc: "Smooth shadows and subtle violet lighting tuned for steady frame rates.",
+          catLabel: "Shaders"
+        },
+        version: "1.21.40+"
+      },
+      {
+        id: "steve-nightfall",
+        platform: "Bedrock",
+        category: "Skins",
+        artClass: "art-voxel-void",
+        ar: {
+          title: "ستيف الليلي",
+          desc: "سكن ستيف مكعب بتفاصيل واضحة ولمسات بنفسجية ليلية.",
+          catLabel: "سكنات"
+        },
+        en: {
+          title: "Steve Nightfall",
+          desc: "Classic blocky Steve skin styled with clean night-violet accents.",
+          catLabel: "Skins"
+        },
+        version: "All"
+      },
+      {
+        id: "rune-forge",
+        platform: "Bedrock",
+        category: "Addons",
+        artClass: "art-voxel-emerald",
+        ar: {
+          title: "حدادة الرون",
+          desc: "إضافة أدوات وصناعة جديدة توسّع تطوير المعدات في عالمك.",
+          catLabel: "إضافات"
+        },
+        en: {
+          title: "Rune Forge",
+          desc: "Crafting and gear expansion add-on introducing custom upgrade tiers.",
+          catLabel: "Addons"
+        },
+        version: "1.21.40+"
       }
-      for (const [ch, code] of Object.entries(primaryLettersMap)) {
-        if (!rev[code]) rev[code] = ch;
-      }
-      const fallbackMap = primaryLettersMap === AR_MAP ? EN_MAP : AR_MAP;
-      for (const [ch, code] of Object.entries(fallbackMap)) {
-        if (!rev[code]) rev[code] = ch;
-      }
-      return rev;
+    ];
+
+    const state = {
+      lang: "ar",
+      platform: "ALL",
+      category: "ALL",
+      search: "",
+      onlyFavs: false,
+      favs: JSON.parse(localStorage.getItem("axorix_favs") || "[]"),
+      selectedId: null
+    };
+
+    const gridEl = document.getElementById("grid");
+    const emptyEl = document.getElementById("emptyState");
+    const searchEl = document.getElementById("searchInput");
+    const favFilterBtn = document.getElementById("favFilterBtn");
+    const langBtn = document.getElementById("langBtn");
+    const platformChipsEl = document.getElementById("platformChips");
+    const categoryChipsEl = document.getElementById("categoryChips");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+
+    function saveFavs() {
+      localStorage.setItem("axorix_favs", JSON.stringify(state.favs));
     }
 
-    const REVERSE_AR = buildReverseMap(AR_MAP);
-    const REVERSE_EN = buildReverseMap(EN_MAP);
+    function renderFilters() {
+      const platforms = [
+        { key: "ALL", label: state.lang === "ar" ? "الكل" : "All" },
+        { key: "Java", label: "Java" },
+        { key: "Bedrock", label: "Bedrock" }
+      ];
 
-    let decodeLang = 'ar';
+      platformChipsEl.innerHTML = platforms
+        .map(
+          (p) =>
+            `<button class="chip ${state.platform === p.key ? "active" : ""}" data-platform="${p.key}" type="button">${p.label}</button>`
+        )
+        .join("");
 
-    const plainEl = document.getElementById('plainText');
-    const morseEl = document.getElementById('morseText');
-    const signalFill = document.getElementById('signalFill');
-    const decodeLangBtn = document.getElementById('decodeLangBtn');
+      const categories = [
+        { key: "ALL", label: state.lang === "ar" ? "كل الأقسام" : "All Categories" },
+        { key: "Weapons", label: state.lang === "ar" ? "أسلحة" : "Weapons" },
+        { key: "Mobs", label: state.lang === "ar" ? "وحوش" : "Mobs" },
+        { key: "Maps", label: state.lang === "ar" ? "خرائط" : "Maps" },
+        { key: "Shaders", label: state.lang === "ar" ? "شيدرز" : "Shaders" },
+        { key: "Skins", label: state.lang === "ar" ? "سكنات" : "Skins" },
+        { key: "Addons", label: state.lang === "ar" ? "إضافات" : "Addons" }
+      ];
 
-    function toggleDecodeLang() {
-      decodeLang = decodeLang === 'ar' ? 'en' : 'ar';
-      decodeLangBtn.textContent = decodeLang === 'ar' ? 'فك التشفير: عربي' : 'فك التشفير: إنجليزي';
-      if (morseEl.value.trim()) {
-        fromMorse();
-      }
+      categoryChipsEl.innerHTML = categories
+        .map(
+          (c) =>
+            `<button class="chip ${state.category === c.key ? "active" : ""}" data-category="${c.key}" type="button">${c.label}</button>`
+        )
+        .join("");
     }
 
-    function fromPlain() {
-      const text = plainEl.value;
-      const words = text.trim().split(/\s+/).filter(Boolean);
-      const translatedWords = words.map(word => {
-        const chars = Array.from(word);
-        return chars.map(c => {
-          const upper = c.toUpperCase();
-          return MORSE_MAP[upper] || '';
-        }).filter(Boolean).join(' ');
+    function render() {
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+      langBtn.textContent = state.lang === "ar" ? "English" : "العربية";
+      searchEl.placeholder =
+        state.lang === "ar" ? "ابحث عن مود أو خريطة..." : "Search mods, maps, skins...";
+      favFilterBtn.textContent =
+        state.lang === "ar"
+          ? `المفضلة (${state.favs.length})`
+          : `Favorites (${state.favs.length})`;
+      if (state.onlyFavs) {
+        favFilterBtn.classList.add("primary");
+      } else {
+        favFilterBtn.classList.remove("primary");
+      }
+
+      renderFilters();
+
+      const q = state.search.trim().toLowerCase();
+      const filtered = ITEMS.filter((item) => {
+        if (state.platform !== "ALL" && item.platform !== state.platform) return false;
+        if (state.category !== "ALL" && item.category !== state.category) return false;
+        if (state.onlyFavs && !state.favs.includes(item.id)) return false;
+        if (!q) return true;
+        return (
+          item.ar.title.toLowerCase().includes(q) ||
+          item.en.title.toLowerCase().includes(q) ||
+          item.ar.desc.toLowerCase().includes(q) ||
+          item.en.desc.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q)
+        );
       });
-      morseEl.value = translatedWords.join(' / ');
-    }
 
-    function fromMorse() {
-      const raw = morseEl.value.trim();
-      if (!raw) {
-        plainEl.value = '';
+      if (!filtered.length) {
+        gridEl.innerHTML = "";
+        emptyEl.style.display = "block";
+        emptyEl.textContent =
+          state.lang === "ar"
+            ? "لا توجد عناصر مطابقة للبحث أو التصفية الحالية."
+            : "No items match your current search or filters.";
         return;
       }
-      const activeDict = decodeLang === 'ar' ? REVERSE_AR : REVERSE_EN;
-      const normalized = raw.replace(/\s{3,}/g, ' / ');
-      const words = normalized.split(/\s*\/\s*/);
-      const decodedWords = words.map(w => {
-        const codes = w.trim().split(/\s+/).filter(Boolean);
-        return codes.map(code => activeDict[code] || '?').join('');
-      });
-      plainEl.value = decodedWords.join(' ');
+
+      emptyEl.style.display = "none";
+      gridEl.innerHTML = filtered
+        .map((item) => {
+          const loc = item[state.lang];
+          const isFav = state.favs.includes(item.id);
+          const favText = state.lang === "ar" ? (isFav ? "في المفضلة" : "مفضلة") : (isFav ? "Saved" : "Save");
+          const detailsText = state.lang === "ar" ? "التفاصيل" : "Details";
+          return `
+            <article class="card" data-id="${item.id}">
+              <div class="art ${item.artClass}">
+                <div class="block-cube"></div>
+                <div class="block-cube alt"></div>
+              </div>
+              <div class="card-body">
+                <div class="meta">
+                  <span class="badge">${item.platform}</span>
+                  <span>${loc.catLabel} • ${item.version}</span>
+                </div>
+                <h3 class="title">${loc.title}</h3>
+                <p class="desc">${loc.desc}</p>
+                <div class="card-actions">
+                  <button class="btn primary open-modal" type="button" data-id="${item.id}">${detailsText}</button>
+                  <button class="btn toggle-fav" type="button" data-id="${item.id}">${favText}</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
     }
 
-    function insertSymbol(sym) {
-      const start = morseEl.selectionStart ?? morseEl.value.length;
-      const end = morseEl.selectionEnd ?? morseEl.value.length;
-      morseEl.value = morseEl.value.slice(0, start) + sym + morseEl.value.slice(end);
-      morseEl.focus();
-      fromMorse();
+    function openModal(id) {
+      const item = ITEMS.find((x) => x.id === id);
+      if (!item) return;
+      state.selectedId = id;
+      const loc = item[state.lang];
+      document.getElementById("modalPlatform").textContent = `${item.platform} • ${item.version}`;
+      document.getElementById("modalCategory").textContent = loc.catLabel;
+      document.getElementById("modalTitle").textContent = loc.title;
+      document.getElementById("modalDesc").textContent = loc.desc;
+      document.getElementById("modalDownloadBtn").textContent =
+        state.lang === "ar" ? "تحميل الحزمة" : "Download Pack";
+      document.getElementById("modalCloseBtn").textContent =
+        state.lang === "ar" ? "إغلاق" : "Close";
+      modalBackdrop.classList.add("open");
     }
 
-    function clearAll() {
-      plainEl.value = '';
-      morseEl.value = '';
-      signalFill.style.width = '0%';
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      state.selectedId = null;
     }
 
-    function copyText(id) {
-      const el = document.getElementById(id);
-      el.select();
-      navigator.clipboard?.writeText(el.value);
-    }
+    langBtn.addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      render();
+    });
 
-    async function playMorse() {
-      const seq = morseEl.value;
-      if (!seq.trim()) return;
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      const ctx = new AudioCtx();
-      const dotMs = 90;
+    searchEl.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      render();
+    });
 
-      for (const ch of seq) {
-        if (ch === '.') {
-          await beep(ctx, dotMs);
-          await sleep(dotMs);
-        } else if (ch === '-') {
-          await beep(ctx, dotMs * 3);
-          await sleep(dotMs);
-        } else if (ch === ' ') {
-          await sleep(dotMs * 2);
-        } else if (ch === '/') {
-          await sleep(dotMs * 4);
+    favFilterBtn.addEventListener("click", () => {
+      state.onlyFavs = !state.onlyFavs;
+      render();
+    });
+
+    platformChipsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-platform]");
+      if (!btn) return;
+      state.platform = btn.dataset.platform;
+      render();
+    });
+
+    categoryChipsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-category]");
+      if (!btn) return;
+      state.category = btn.dataset.category;
+      render();
+    });
+
+    gridEl.addEventListener("click", (e) => {
+      const favBtn = e.target.closest(".toggle-fav");
+      if (favBtn) {
+        e.stopPropagation();
+        const id = favBtn.dataset.id;
+        if (state.favs.includes(id)) {
+          state.favs = state.favs.filter((x) => x !== id);
+        } else {
+          state.favs.push(id);
         }
+        saveFavs();
+        render();
+        return;
       }
-      signalFill.style.width = '0%';
-      ctx.close();
-    }
 
-    function beep(ctx, durationMs) {
-      return new Promise(resolve => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = 650;
-        gain.gain.value = 0.15;
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        signalFill.style.width = '100%';
-        osc.start();
-        setTimeout(() => {
-          osc.stop();
-          signalFill.style.width = '0%';
-          resolve();
-        }, durationMs);
-      });
-    }
+      const card = e.target.closest("[data-id]");
+      if (card) {
+        openModal(card.dataset.id);
+      }
+    });
 
-    function sleep(ms) {
-      return new Promise(r => setTimeout(r, ms));
-    }
+    document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    document.getElementById("modalDownloadBtn").addEventListener("click", () => {
+      const item = ITEMS.find((x) => x.id === state.selectedId);
+      if (!item) return;
+      const content = JSON.stringify(
+        {
+          hub: "AXORIX",
+          id: item.id,
+          platform: item.platform,
+          category: item.category,
+          version: item.version,
+          title: item.en.title
+        },
+        null,
+        2
+      );
+      const blob = new Blob([content], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${item.id}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    render();
   </script>
 </body>
 </html>
