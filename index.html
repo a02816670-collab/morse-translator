@@ -1,191 +1,113 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مترجم شفرة مورس</title>
-  <style>
-    :root {
-      --bg: #0c0f16;
-      --card: #151a24;
-      --border: #283142;
-      --text: #eef2ff;
-      --muted: #9aa7c2;
-      --accent: #4f8cff;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-    .box {
-      width: 100%;
-      max-width: 720px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-    }
-    h1 { margin: 0 0 6px; font-size: 1.4rem; }
-    p { margin: 0 0 16px; color: var(--muted); font-size: 0.95rem; }
-    label { display: block; margin: 12px 0 6px; font-size: 0.9rem; color: var(--muted); }
-    textarea {
-      width: 100%;
-      min-height: 120px;
-      background: #0b0e14;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 1rem;
-      resize: vertical;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-    button {
-      background: var(--accent);
-      color: #fff;
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-    button.secondary {
-      background: #222a3a;
-      color: var(--text);
-    }
-    .status {
-      margin-top: 10px;
-      font-size: 0.88rem;
-      color: var(--muted);
-      min-height: 20px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مترجم مورس</title>
+<style>
+body {
+  margin: 0;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#10152e,#25205b);
+  color: white;
+  text-align: center;
+}
+.container {
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 25px;
+  background: #ffffff12;
+  border-radius: 20px;
+}
+h1 { color: #bda5ff; }
+textarea {
+  width: 95%;
+  height: 130px;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 17px;
+  box-sizing: border-box;
+}
+button {
+  margin: 8px;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #9167ff;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+#result {
+  background: #080d20;
+  padding: 15px;
+  border-radius: 10px;
+  min-height: 45px;
+  overflow-wrap: anywhere;
+}
+</style>
 </head>
 <body>
-  <div class="box">
-    <h1>مترجم شفرة مورس</h1>
-    <p>اكتب نصاً (عربي، إنجليزي، أو أرقام) لتحويله إلى مورس، أو اكتب مورس (نقاط . وشرطات - ومسافات) لفك شفرته.</p>
+<div class="container">
+<h1>🔐 مترجم شفرة مورس</h1>
+<p>حوّل النص إلى مورس أو فك شفرة مورس إلى نص.</p>
 
-    <label for="textInput">النص العادي</label>
-    <textarea id="textInput" placeholder="مثال: HELLO 123 أو مرحبا"></textarea>
+<textarea id="input" placeholder="اكتب النص أو شفرة مورس هنا"></textarea>
 
-    <label for="morseInput">شفرة مورس</label>
-    <textarea id="morseInput" dir="ltr" placeholder=".... . .-.. .-.. --- / .---- ..--- ...--"></textarea>
+<br>
+<button onclick="encode()">تحويل إلى مورس</button>
+<button onclick="decode()">فك شفرة مورس</button>
+<button onclick="copyText()">نسخ النتيجة</button>
+<button onclick="clearText()">مسح</button>
 
-    <div class="actions">
-      <button id="toMorseBtn" type="button">ترجم إلى مورس</button>
-      <button id="toTextBtn" type="button" class="secondary">ترجم إلى نص</button>
-      <button id="soundBtn" type="button" class="secondary">تشغيل الصوت</button>
-      <button id="copyBtn" type="button" class="secondary">نسخ المورس</button>
-      <button id="clearBtn" type="button" class="secondary">مسح</button>
-    </div>
-    <div id="status" class="status"></div>
-  </div>
+<h3>النتيجة:</h3>
+<div id="result"></div>
+</div>
 
-  <script>
-    const MORSE = {
-      A: ".-", B: "-...", C: "-.-.", D: "-..", E: ".", F: "..-.",
-      G: "--.", H: "....", I: "..", J: ".---", K: "-.-", L: ".-..",
-      M: "--", N: "-.", O: "---", P: ".--.", Q: "--.-", R: ".-.",
-      S: "...", T: "-", U: "..-", V: "...-", W: ".--", X: "-..-",
-      Y: "-.--", Z: "--..",
-      "0": "-----", "1": ".----", "2": "..---", "3": "...--", "4": "....-",
-      "5": ".....", "6": "-....", "7": "--...", "8": "---..", "9": "----.",
-      "ا": ".-", "أ": ".-", "إ": ".-", "آ": ".-", "ب": "-...", "ت": "-", "ث": "-.-.",
-      "ج": ".---", "ح": "....", "خ": "---", "د": "-..", "ذ": "--..", "ر": ".-.",
-      "ز": "---.", "س": "...", "ش": "----", "ص": "-.-..", "ض": "...-", "ط": "..-",
-      "ظ": "-.--", "ع": ".-.-", "غ": "--.", "ف": "..-.", "ق": "--.-", "ك": "-.-",
-      "ل": ".-..", "م": "--", "ن": "-.", "ه": "....", "و": ".--", "ي": "..", "ى": ".."
-    };
-    const REVERSE = Object.fromEntries(Object.entries(MORSE).map(([k, v]) => [v, k]));
+<script>
+const morse = {
+A:".-", B:"-...", C:"-.-.", D:"-..", E:".",
+F:"..-.", G:"--.", H:"....", I:"..", J:".---",
+K:"-.-", L:".-..", M:"--", N:"-.", O:"---",
+P:".--.", Q:"--.-", R:".-.", S:"...", T:"-",
+U:"..-", V:"...-", W:".--", X:"-..-", Y:"-.--", Z:"--..",
+"0":"-----","1":".----","2":"..---","3":"...--",
+"4":"....-","5":".....","6":"-....","7":"--...",
+"8":"---..","9":"----."
+};
 
-    const textInput = document.getElementById("textInput");
-    const morseInput = document.getElementById("morseInput");
-    const statusEl = document.getElementById("status");
+function encode() {
+ const text = document.getElementById("input").value.toUpperCase();
+ const result = [...text].map(c =>
+   c === " " ? "/" : (morse[c] || "?")
+ ).join(" ");
+ document.getElementById("result").textContent = result;
+}
 
-    function setStatus(msg) {
-      statusEl.textContent = msg;
-    }
+function decode() {
+ const text = document.getElementById("input").value.trim();
+ const reverse = Object.fromEntries(
+   Object.entries(morse).map(([k,v]) => [v,k])
+ );
+ const result = text.split(" / ").map(word =>
+   word.split(" ").map(code => reverse[code] || "?").join("")
+ ).join(" ");
+ document.getElementById("result").textContent = result;
+}
 
-    function toMorse() {
-      const words = textInput.value.trim().toUpperCase().split(/\s+/).filter(Boolean);
-      const encoded = words.map(word =>
-        [...word].map(ch => MORSE[ch] || "").filter(Boolean).join(" ")
-      ).filter(Boolean).join(" / ");
-      morseInput.value = encoded;
-      setStatus(encoded ? "تم التحويل إلى مورس." : "أدخل نصاً مدعوماً أولاً.");
-    }
+function copyText() {
+ navigator.clipboard.writeText(
+   document.getElementById("result").textContent
+ );
+}
 
-    function toText() {
-      const parts = morseInput.value.trim().split(/\s*\/\s*/).filter(Boolean);
-      const decoded = parts.map(word =>
-        word.trim().split(/\s+/).map(code => REVERSE[code] || "").join("")
-      ).join(" ");
-      textInput.value = decoded;
-      setStatus(decoded ? "تم فك الشفرة." : "أدخل شفرة مورس صالحة.");
-    }
-
-    async function playMorse() {
-      const seq = morseInput.value.trim();
-      if (!seq) {
-        setStatus("لا توجد شفرة لتشغيلها.");
-        return;
-      }
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      const ctx = new AudioCtx();
-      const dot = 0.08;
-      let t = ctx.currentTime + 0.05;
-
-      for (const ch of seq) {
-        if (ch === "." || ch === "-") {
-          const dur = ch === "." ? dot : dot * 3;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.frequency.value = 650;
-          gain.gain.value = 0.15;
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(t);
-          osc.stop(t + dur);
-          t += dur + dot;
-        } else if (ch === " ") {
-          t += dot * 2;
-        } else if (ch === "/") {
-          t += dot * 4;
-        }
-      }
-      setStatus("جاري تشغيل الصوت...");
-    }
-
-    document.getElementById("toMorseBtn").addEventListener("click", toMorse);
-    document.getElementById("toTextBtn").addEventListener("click", toText);
-    document.getElementById("soundBtn").addEventListener("click", playMorse);
-    document.getElementById("copyBtn").addEventListener("click", async () => {
-      if (!morseInput.value.trim()) return;
-      try {
-        await navigator.clipboard.writeText(morseInput.value);
-        setStatus("تم نسخ شفرة مورس.");
-      } catch {
-        setStatus("تعذر النسخ تلقائياً.");
-      }
-    });
-    document.getElementById("clearBtn").addEventListener("click", () => {
-      textInput.value = "";
-      morseInput.value = "";
-      setStatus("");
-    });
-  </script>
+function clearText() {
+ document.getElementById("input").value = "";
+ document.getElementById("result").textContent = "";
+}
+</script>
 </body>
 </html>
+
+
